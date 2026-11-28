@@ -1,0 +1,10 @@
+Flask
+Flask-SQLAlchemy
+Flask-WTF
+WTForms
+Flask-Limiter
+Pillow
+rembg
+onnxruntime
+gunicorn
+python-dotenv

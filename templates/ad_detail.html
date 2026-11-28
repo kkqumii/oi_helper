@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}{{ ad.title }} — OI HELPER{% endblock %}
+{% block content %}
+
+<!-- Кнопка "Назад" -->
+<div style="margin-bottom: 20px;">
+    <a href="{{ url_for('ad_list') }}" style="color: var(--text-muted); text-decoration: none; font-weight: 800; display: inline-flex; align-items: center; background: var(--bg-card); padding: 8px 16px; border-radius: 20px; border: 2px solid var(--border-color); box-shadow: 0 3px 0 var(--border-color); transition: transform 0.2s;">
+        <span style="font-size: 18px; margin-right: 5px;">←</span> К объявлениям
+    </a>
+</div>
+
+<!-- Главный заголовок -->
+<div style="text-align: center; margin-bottom: 30px;">
+    <h1 style="font-size: 36px; margin-bottom: 10px; color: var(--text-main);">{{ ad.title }}</h1>
+    <div class="muted" style="display: inline-block; font-size: 14px; background: var(--accent-light); color: #8B5A2B; margin-bottom: 5px;">
+    {{ categories[ad.category] }} · {{ ad.created_at.strftime("%d.%m.%Y %H:%M") }}
+</div>
+<div style="font-size: 12px; color: var(--text-muted); margin-top: 5px;">
+    <em>Объявление будет автоматически скрыто через 7 дней после публикации.</em>
+</div>
+</div>
+
+<!-- Основная карточка с описанием -->
+<div class="card" style="background: #FFFDF9; padding: 30px; margin-bottom: 30px;">
+    <div style="font-family: 'Fredoka', sans-serif; font-size: 18px; margin-bottom: 15px; color: var(--text-muted); display: flex; align-items: center;">
+        <span style="font-size: 24px; margin-right: 10px;">📝</span> Описание
+    </div>
+    <p style="white-space: pre-wrap; font-size: 16px; line-height: 1.8; margin: 0;">{{ ad.description }}</p>
+</div>
+
+<!-- Блок с контактом (как кнопка) -->
+<div class="card" style="border-color: var(--accent-light); background: var(--accent-light); text-align: center; padding: 25px;">
+    <div style="font-family: 'Fredoka', sans-serif; font-size: 16px; margin-bottom: 10px; color: #8B5A2B;">
+        Связаться с автором
+    </div>
+    <div style="font-size: 22px; font-weight: 900; color: var(--text-main); background: #FFF; padding: 12px 24px; border-radius: 20px; display: inline-block; box-shadow: 0 4px 0 #E8D5C4;">
+        {{ ad.contact }}
+    </div>
+</div>
+
+{% endblock %}

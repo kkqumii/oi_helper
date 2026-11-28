@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<div style="max-width: 700px; margin: 0 auto;">
+    <h1 style="text-align: left;">Задать вопрос</h1>
+    <form method="post" class="card" style="padding: 30px;">
+        {{ form.hidden_tag() }}
+        
+        <label>{{ form.title.label }}</label>
+        {{ form.title(placeholder="О чем хотите спросить?") }}
+        
+        <label>{{ form.body.label }}</label>
+        {{ form.body(rows=6, placeholder="Опишите ситуацию подробнее...") }}
+        
+        <label>{{ form.author.label }}</label>
+        {{ form.author(placeholder="Имя (или оставьте пустым)") }}
+        
+        <div style="margin-top: 20px;">
+            {{ form.submit(class="btn") }}
+        </div>
+    </form>
+</div>
+{% endblock %}
